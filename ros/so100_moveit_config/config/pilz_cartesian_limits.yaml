@@ -1,0 +1,8 @@
+# Cartesian limits for the Pilz planner (pilz_industrial_motion_planner)
+# Conforms to moveit_resources_panda_moveit_config standard layout
+
+cartesian_limits:
+  max_trans_vel: 1.0
+  max_trans_acc: 2.25
+  max_trans_dec: -5.0
+  max_rot_vel: 1.57

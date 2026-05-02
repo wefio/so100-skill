@@ -1,0 +1,252 @@
+Panels:
+  - Class: rviz_common/Displays
+    Expanded:
+      - /MotionPlanning1
+      - /RobotModel1
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /MotionPlanning1/Planning Request
+        - /RobotModel1
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+
+Visualization Manager:
+  Displays:
+    - Class: rviz_default_plugins/RobotModel
+      Enabled: true
+      Name: RobotModel
+      Robot Description: robot_description
+      Collision Enabled: false
+      Description Source: Parameter
+      Description Topic: {}
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        base:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        gripper:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        jaw:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        lower_arm:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        shoulder:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        upper_arm:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        wrist:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+      Name: RobotModel
+      Namespace: ""
+      Robots:
+        Enabled: false
+        Name: Robot
+        Robot Description: robot_description
+        Root Link: base
+        Update Interval: 0
+        Value: false
+      Status: Ok
+      Value: true
+      Visual Enabled: true
+
+    - Class: moveit_rviz_plugin/MotionPlanning
+      Name: MotionPlanning
+      Move Group Namespace: ""
+      Planned Path:
+        Loop Animation: false
+        Robot Alpha: 0.3
+        Robot Color: 150; 50; 150
+        Show Robot Collision: false
+        Show Robot Visual: true
+        Show Trail: false
+        State Display Time: 0.05 s
+        Trail Step Size: 1
+        Trajectory Topic: /display_planned_path
+        Links:
+          All Links Enabled: true
+          Expand Joint Details: false
+          Expand Link Details: false
+          Expand Tree: false
+          Link Tree Style: Links in Alphabetic Order
+          base:
+            Alpha: 1
+            Show Axes: false
+            Show Trail: false
+            Value: true
+          gripper:
+            Alpha: 1
+            Show Axes: false
+            Show Trail: false
+            Value: true
+          jaw:
+            Alpha: 1
+            Show Axes: false
+            Show Trail: false
+            Value: true
+          lower_arm:
+            Alpha: 1
+            Show Axes: false
+            Show Trail: false
+            Value: true
+          shoulder:
+            Alpha: 1
+            Show Axes: false
+            Show Trail: false
+            Value: true
+          upper_arm:
+            Alpha: 1
+            Show Axes: false
+            Show Trail: false
+            Value: true
+          wrist:
+            Alpha: 1
+            Show Axes: false
+            Show Trail: false
+            Value: true
+      Planning Request:
+        Colliding Link Color: 255; 0; 0
+        Goal State Alpha: 0.5
+        Goal State Color: 255; 128; 0
+        Interactive Marker Size: 0
+        Joint Violation Color: 255; 0; 255
+        Planning Group: arm
+        Query Goal State: true
+        Query Start State: false
+        Show Workspace: false
+        Start State Alpha: 1
+        Start State Color: 0; 255; 0
+      Planning Scene Topic: /monitored_planning_scene
+      Robot Description: robot_description
+      Scene Geometry:
+        Scene Alpha: 0.9
+        Scene Color: 50; 230; 50
+        Scene Display Time: 0.009999999776482582
+        Show Scene Geometry: true
+        Voxel Coloring: Z-Axis
+        Voxel Rendering: Occupied Voxels
+      Scene Robot:
+        Attached Body Color: 150; 50; 150
+        Links:
+          All Links Enabled: true
+        Robot Alpha: 0.3
+        Scene Robot Display: true
+        Show Scene Robot At Interaction Time: false
+      Value: true
+      Enabled: true
+      Name: TF
+      Frame Timeout: 10
+      Frames:
+        Enabled: true
+        Update Interval: 0
+        Value: true
+      Marker Scale: 0.1
+      Name: TF
+      Namespace: ""
+      Show Axes: true
+      Show Names: true
+      Tree:
+        {}
+      Update Interval: 1
+      Value: true
+
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: world
+    Frame Rate: 30
+
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hidden: false
+      Name: Interact
+      View Controller:
+        Class: rviz_default_plugins/Orbit
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: 0.1
+        Name: Orbit
+        Near Clip Distance: 0.05
+        Pitch: 0.35
+        Target Frame: <Fixed Frame>
+        Value: Orbit
+        Yaw: 0.35
+      Value: true
+    - Class: rviz_default_plugins/MoveCamera
+      Name: MoveCamera
+      View Controller:
+        Class: rviz_default_plugins/Orbit
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: 0.1
+        Name: Orbit
+        Near Clip Distance: 0.05
+        Pitch: 0.35
+        Target Frame: <Fixed Frame>
+        Value: Orbit
+        Yaw: 0.35
+      Value: true
+    - Class: rviz_default_plugins/Select
+      Name: Select
+      Value: true
+
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.5
+      Focal Point:
+        X: 0.25
+        Y: 0
+        Z: 0.1
+      Name: Current View
+      Near Clip Distance: 0.05
+      Pitch: 0.4
+      Target Frame: world
+      Value: Orbit (rviz_default_plugins/Orbit)
+      Yaw: 0.3
+    Saved: ~
+
+  Window Geometry:
+    Displays:
+      collapsed: false
+    Height: 900
+    Hide Left Dock: false
+    Hide Right Dock: false
+    QMainWindow Stays On Top: false
+    Refresh: 3
+    Views:
+      collapsed: false
+    Width: 1400
+    X: 0
+    Y: 0

@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<robot name="so_arm100">
+
+  <!-- Planning Group: arm — 6-DOF kinematic chain (base to jaw, all joints).
+       The gripper joint is constrained to a narrow range (±0.1 rad) via
+       JointConstraint in compute_ik to prevent large fingertip shifts.
+       DO NOT remove the gripper constraint — TCP is 8cm from jaw rotation center. -->
+  <group name="arm">
+    <chain base_link="base" tip_link="jaw"/>
+  </group>
+
+  <!-- Virtual joint connects world frame to robot base -->
+  <virtual_joint name="world_to_base" type="fixed" parent_frame="world" child_link="base"/>
+
+  <!-- GROUP STATES: valid configurations for OMPL -->
+  <group_state group="arm" name="home">
+    <joint name="shoulder_pan" value="0"/>
+    <joint name="shoulder_lift" value="0"/>
+    <joint name="elbow_flex" value="0"/>
+    <joint name="wrist_flex" value="0"/>
+    <joint name="wrist_roll" value="0"/>
+    <joint name="gripper" value="0"/>
+  </group_state>
+
+  <!-- ALL self-collisions disabled. The URDF uses visual meshes as collision
+       geometry (no simplified collision meshes). These CAD-derived meshes protrude
+       into adjacent links at many configurations, causing false positives that:
+       1. Break IK solving (extreme gripper values as collision workarounds)
+       2. Break OMPL planning (path search hits false collision regions)
+       Verified by random sampling 500 configs: all 21 link pairs had false positives.
+       Fix: replace visual meshes with proper collision geometry, then re-enable. -->
+  <disable_collisions link1="base" link2="shoulder" reason="Visual mesh false positive"/>
+  <disable_collisions link1="base" link2="upper_arm" reason="Visual mesh false positive"/>
+  <disable_collisions link1="base" link2="lower_arm" reason="Visual mesh false positive"/>
+  <disable_collisions link1="base" link2="wrist" reason="Visual mesh false positive"/>
+  <disable_collisions link1="base" link2="gripper" reason="Visual mesh false positive"/>
+  <disable_collisions link1="base" link2="jaw" reason="Visual mesh false positive"/>
+  <disable_collisions link1="shoulder" link2="upper_arm" reason="Visual mesh false positive"/>
+  <disable_collisions link1="shoulder" link2="lower_arm" reason="Visual mesh false positive"/>
+  <disable_collisions link1="shoulder" link2="wrist" reason="Visual mesh false positive"/>
+  <disable_collisions link1="shoulder" link2="gripper" reason="Visual mesh false positive"/>
+  <disable_collisions link1="shoulder" link2="jaw" reason="Visual mesh false positive"/>
+  <disable_collisions link1="upper_arm" link2="lower_arm" reason="Visual mesh false positive"/>
+  <disable_collisions link1="upper_arm" link2="wrist" reason="Visual mesh false positive"/>
+  <disable_collisions link1="upper_arm" link2="gripper" reason="Visual mesh false positive"/>
+  <disable_collisions link1="upper_arm" link2="jaw" reason="Visual mesh false positive"/>
+  <disable_collisions link1="lower_arm" link2="wrist" reason="Visual mesh false positive"/>
+  <disable_collisions link1="lower_arm" link2="gripper" reason="Visual mesh false positive"/>
+  <disable_collisions link1="lower_arm" link2="jaw" reason="Visual mesh false positive"/>
+  <disable_collisions link1="wrist" link2="gripper" reason="Visual mesh false positive"/>
+  <disable_collisions link1="wrist" link2="jaw" reason="Visual mesh false positive"/>
+  <disable_collisions link1="gripper" link2="jaw" reason="Visual mesh false positive"/>
+
+</robot>

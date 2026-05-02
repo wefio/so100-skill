@@ -1,0 +1,28 @@
+# Hardware interface config for so100_hardware ros2_control plugin
+# Defines which joints the hardware interface manages
+
+so100_hardware:
+  ros__parameters:
+    socket_path: /tmp/so100_hardware.sock
+
+# Individual joint definitions
+# (names must match URDF joint names)
+sensor_configuration:
+  - name: shoulder_pan_sensor
+    type: joint_state
+    joint: shoulder_pan
+  - name: shoulder_lift_sensor
+    type: joint_state
+    joint: shoulder_lift
+  - name: elbow_flex_sensor
+    type: joint_state
+    joint: elbow_flex
+  - name: wrist_flex_sensor
+    type: joint_state
+    joint: wrist_flex
+  - name: wrist_roll_sensor
+    type: joint_state
+    joint: wrist_roll
+  - name: gripper_sensor
+    type: joint_state
+    joint: gripper

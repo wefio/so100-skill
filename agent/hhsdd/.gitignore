@@ -1,0 +1,46 @@
+# ── 环境与密钥 ──
+.env
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Python ──
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+*.egg
+
+# ── ROS2 构建 ──
+build/
+install/
+log/
+
+# ── 运行时数据（自动生成）──
+agent_state/
+history/
+debug_messages/
+savepoints/
+experience_store/experience.db
+experience_store/memory.md
+
+# ── Pointer 缓存 ──
+agent_state/archive/
+
+# ── 备份文件 ──
+*.bak
+*.orig
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+
+# ── 大型生成数据 ──
+# IK 表和工作空间文件由 precompute 脚本生成，按需保留
+# ros/so100_hardware/src/ik_table_*.json
+# ros/so100_hardware/src/workspace_*.json

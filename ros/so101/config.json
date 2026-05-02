@@ -1,0 +1,26 @@
+{
+  "model": "so101",
+  "urdf_path": "so101_new_calib.urdf",
+  "kinematics": {
+    "l1": 0.1159,
+    "l2": 0.1350,
+    "theta1_offset_formula": "atan2(0.028, 0.11257)",
+    "theta2_offset_formula": "atan2(0.0052, 0.1349) + theta1_offset",
+    "joint_limits": {
+      "shoulder_lift": [-0.1, 3.45],
+      "elbow_flex": [-0.2, 3.14159]
+    }
+  },
+  "pid": {
+    "kp_pos": 0.5,
+    "max_velocity": 50.0,
+    "min_step": 5.0,
+    "kp_vel": 0.5,
+    "ki_vel": 0.15,
+    "integral_limit": 30.0
+  },
+  "collision": {
+    "arm_threshold": 0.1,
+    "gripper_threshold": 0.15
+  }
+}

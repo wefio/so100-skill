@@ -1,0 +1,20 @@
+# moveit_controllers.yaml — MoveIt controller manager configuration
+# Conforms to moveit_resources_panda_moveit_config standard layout
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - so100_controller
+
+  so100_controller:
+    action_ns: follow_joint_trajectory
+    type: FollowJointTrajectory
+    default: true
+    joints:
+      - shoulder_pan
+      - shoulder_lift
+      - elbow_flex
+      - wrist_flex
+      - wrist_roll
+      - gripper

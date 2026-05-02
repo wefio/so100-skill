@@ -1,0 +1,39 @@
+# so100_hardware.yaml — ros2_control hardware interface + controllers
+# Bridges ros2_control with lerobot Python API via Unix socket.
+# Used by so100_hardware.launch.py (use_hardware:=true)
+
+so100_hardware:
+  ros__parameters:
+    socket_path: /tmp/so100_hardware.sock
+
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    so100_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+so100_controller:
+  ros__parameters:
+    joints:
+      - shoulder_pan
+      - shoulder_lift
+      - elbow_flex
+      - wrist_flex
+      - wrist_roll
+      - gripper
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    gains:
+      shoulder_pan:   {p: 1.0, i: 0.0, d: 0.1}
+      shoulder_lift: {p: 1.0, i: 0.0, d: 0.1}
+      elbow_flex:    {p: 1.0, i: 0.0, d: 0.1}
+      wrist_flex:    {p: 1.0, i: 0.0, d: 0.1}
+      wrist_roll:   {p: 1.0, i: 0.0, d: 0.1}
+      gripper:       {p: 2.0, i: 0.0, d: 0.1}

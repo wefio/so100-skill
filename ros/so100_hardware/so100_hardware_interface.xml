@@ -1,0 +1,10 @@
+<library path="so100_hardware_interface">
+  <class name="so100_hardware/SO100HardwareInterface"
+         type="so100_hardware::SO100HardwareInterface"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      SO100 ros2_control hardware interface bridging to lerobot Python API
+      via Unix socket (/tmp/so100_hardware.sock).
+    </description>
+  </class>
+</library>

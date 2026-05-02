@@ -1,0 +1,228 @@
+<?xml version="1.0"?>
+<!--
+  SO100 URDF with ros2_control tags for hardware interface.
+
+  This URDF serves BOTH ros2_control_node AND RViz visualization:
+  - ros2_control: hardware interface joint management
+  - robot_state_publisher + RViz: mesh rendering
+
+  Joint names must match the URDF <joint> names below AND the
+  joint names in so100_hardware_interface.cpp and so100_hardware_bridge.py.
+-->
+<robot name="so_arm100">
+
+  <!-- ════════════════════ Materials ════════════════════ -->
+  <material name="3d_printed">
+    <color rgba="1.0 0.82 0.12 1.0"/>
+  </material>
+  <material name="sts3215">
+    <color rgba="0.1 0.1 0.1 1.0"/>
+  </material>
+
+  <!-- ═══════════════════ Links ═══════════════════ -->
+
+  <!-- ── base ───────────────────────────────────────── -->
+  <link name="base">
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Base.stl"/>
+      </geometry>
+      <material name="3d_printed"/>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Base_Motor.stl"/>
+      </geometry>
+      <material name="sts3215"/>
+    </visual>
+  </link>
+
+  <!-- ── shoulder ───────────────────────────────────── -->
+  <link name="shoulder">
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Rotation_Pitch.stl"/>
+      </geometry>
+      <material name="3d_printed"/>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Rotation_Pitch_Motor.stl"/>
+      </geometry>
+      <material name="sts3215"/>
+    </visual>
+  </link>
+
+  <!-- ── upper_arm ──────────────────────────────────── -->
+  <link name="upper_arm">
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Upper_Arm.stl"/>
+      </geometry>
+      <material name="3d_printed"/>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Upper_Arm_Motor.stl"/>
+      </geometry>
+      <material name="sts3215"/>
+    </visual>
+  </link>
+
+  <!-- ── lower_arm ─────────────────────────────────── -->
+  <link name="lower_arm">
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Lower_Arm.stl"/>
+      </geometry>
+      <material name="3d_printed"/>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Lower_Arm_Motor.stl"/>
+      </geometry>
+      <material name="sts3215"/>
+    </visual>
+  </link>
+
+  <!-- ── wrist ──────────────────────────────────────── -->
+  <link name="wrist">
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Wrist_Pitch_Roll.stl"/>
+      </geometry>
+      <material name="3d_printed"/>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Wrist_Pitch_Roll_Motor.stl"/>
+      </geometry>
+      <material name="sts3215"/>
+    </visual>
+  </link>
+
+  <!-- ── gripper (fixed jaw) ───────────────────────── -->
+  <link name="gripper">
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Fixed_Jaw.stl"/>
+      </geometry>
+      <material name="3d_printed"/>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Fixed_Jaw_Motor.stl"/>
+      </geometry>
+      <material name="sts3215"/>
+    </visual>
+  </link>
+
+  <!-- ── jaw (moving gripper tip) ─────────────────── -->
+  <link name="jaw">
+    <visual>
+      <geometry>
+        <mesh filename="package://so100/meshes/Moving_Jaw.stl"/>
+      </geometry>
+      <material name="3d_printed"/>
+    </visual>
+  </link>
+
+  <!-- ════════════════════ Joints ════════════════════
+       Origins match the original so100.urdf (calibrated mesh positioning).
+       Joint axes and limits match the original URDF.
+  ═══════════════════════════════════════════════════════════════════════════════ -->
+
+  <joint name="shoulder_pan" type="revolute">
+    <parent link="base"/>
+    <child link="shoulder"/>
+    <origin xyz="0 -0.0452 0.0165" rpy="1.57079 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2" upper="2" effort="35" velocity="1"/>
+  </joint>
+
+  <joint name="shoulder_lift" type="revolute">
+    <parent link="shoulder"/>
+    <child link="upper_arm"/>
+    <origin xyz="0 0.1025 0.0306" rpy="-1.8 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="1.8" effort="35" velocity="1"/>
+  </joint>
+
+  <joint name="elbow_flex" type="revolute">
+    <parent link="upper_arm"/>
+    <child link="lower_arm"/>
+    <origin xyz="0 0.11257 0.028" rpy="1.57079 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-3.14158" upper="3.14158" effort="35" velocity="1"/>
+  </joint>
+
+  <joint name="wrist_flex" type="revolute">
+    <parent link="lower_arm"/>
+    <child link="wrist"/>
+    <origin xyz="0 0.0052 0.1349" rpy="-1 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.5" upper="1.2" effort="35" velocity="1"/>
+  </joint>
+
+  <joint name="wrist_roll" type="revolute">
+    <parent link="wrist"/>
+    <child link="gripper"/>
+    <origin xyz="0 -0.0601 0" rpy="0 1.57079 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14158" upper="3.14158" effort="35" velocity="1"/>
+  </joint>
+
+  <joint name="gripper" type="revolute">
+    <parent link="gripper"/>
+    <child link="jaw"/>
+    <origin xyz="-0.0202 -0.0244 0" rpy="0 3.14158 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.2" upper="1.0" effort="35" velocity="1"/>
+  </joint>
+
+  <!-- ═══════════════════ ros2_control ═══════════════════ -->
+  <ros2_control name="so100_hardware" type="system">
+    <hardware>
+      <plugin>so100_hardware/SO100HardwareInterface</plugin>
+      <param name="socket_path">/tmp/so100_hardware.sock</param>
+    </hardware>
+
+    <!-- Joint state + command interfaces -->
+    <joint name="shoulder_pan">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="shoulder_lift">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="elbow_flex">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="wrist_flex">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="wrist_roll">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="gripper">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+</robot>

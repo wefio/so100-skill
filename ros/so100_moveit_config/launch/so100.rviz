@@ -1,0 +1,187 @@
+Panels:
+  - Class: rviz_common/Displays
+    Expanded:
+      - /RobotModel1
+      - /TF1
+    Name: Displays
+
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+
+Visualization Manager:
+  Displays:
+    - Class: rviz_default_plugins/RobotModel
+      Enabled: true
+      Name: RobotModel
+      Robot Description: robot_description
+      Collision Enabled: false
+      Description Source: Parameter
+      Description Topic: {}
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        base:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        base_mold:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        base_motor1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        base_motor2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        gripper:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        gripper_motor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        jaw:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        lower_arm:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        shoulder:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        upper_arm:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        wrist:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+      Name: RobotModel
+      Namespace: ""
+      Robots:
+        Enabled: false
+        Name: Robot
+        Robot Description: robot_description
+        Root Link: base
+        Update Interval: 0
+        Value: false
+      Status: Ok
+      Value: true
+      Visual Enabled: true
+
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+      Frame Timeout: 10
+      Frames:
+        Enabled: true
+        Update Interval: 0
+        Value: true
+      Marker Scale: 0.1
+      Name: TF
+      Namespace: ""
+      Show Axes: true
+      Show Names: true
+      Tree:
+        {}
+      Update Interval: 1
+      Value: true
+
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: base
+    Frame Rate: 30
+
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hidden: false
+      Name: Interact
+      View Controller:
+        Class: rviz_default_plugins/Orbit
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: 0.1
+        Name: Orbit
+        Near Clip Distance: 0.01
+        Pitch: 0.35
+        Target Frame: <Fixed Frame>
+        Value: Orbit
+        Yaw: 0.35
+      Value: true
+    - Class: rviz_default_plugins/MoveCamera
+      Name: MoveCamera
+      View Controller:
+        Class: rviz_default_plugins/Orbit
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: 0.1
+        Name: Orbit
+        Near Clip Distance: 0.01
+        Pitch: 0.35
+        Target Frame: <Fixed Frame>
+        Value: Orbit
+        Yaw: 0.35
+      Value: true
+    - Class: rviz_default_plugins/Select
+      Name: Select
+      Value: true
+
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.5
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.1
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 0.35
+      Target Frame: base
+      Value: Orbit (rviz_default_plugins/Orbit)
+      Yaw: 0.35
+    Saved: ~
+
+  Window Geometry:
+    Displays:
+      collapsed: false
+    Height: 800
+    Hide Left Dock: false
+    Hide Right Dock: true
+    QMainWindow Stays On Top: false
+    Refresh: 3
+    Views:
+      collapsed: false
+    Width: 1200
+    X: 0
+    Y: 0

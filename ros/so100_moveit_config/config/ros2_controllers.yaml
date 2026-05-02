@@ -1,0 +1,28 @@
+# ros2_controllers.yaml — ros2_control configuration for SO100
+# Used by controller_manager for trajectory execution (demo-only: no real hardware)
+# Run: ros2 control load_controller ...
+
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    so100_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+so100_controller:
+  ros__parameters:
+    joints:
+      - shoulder_pan
+      - shoulder_lift
+      - elbow_flex
+      - wrist_flex
+      - wrist_roll
+      - gripper
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
