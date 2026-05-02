@@ -45,7 +45,7 @@ Agent 自主完成 IK 计算、轨迹规划、夹爪控制和抓取验证，无�
 | ROS2 | Humble |
 | MoveIt2 | 随 ROS2 Humble 安装 |
 | [lerobot](https://github.com/huggingface/lerobot) | Motors 驱动（实机模式需要，已验证 commit `3b185f7f`） |
-| Python | 3.10+ |
+| Python | 3.12+ |
 | anthropic | `pip install anthropic` |
 
 ## 快速开始
@@ -53,7 +53,7 @@ Agent 自主完成 IK 计算、轨迹规划、夹爪控制和抓取验证，无�
 ### 1. 克隆并初始化
 
 ```bash
-git clone https://github.com/你的用户名/so100-skill.git
+git clone https://github.com/wefio/so100-skill.git
 cd so100-skill
 git submodule update --init --recursive
 ```
